@@ -59,3 +59,9 @@ Thumbs.db
 # Project specific
 agent_memory.json
 *.log
+
+# API Keys and sensitive files
+examples/deepseek_example.py
+.env
+.env.local
+config.json

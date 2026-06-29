@@ -1,0 +1,55 @@
+"""
+DeepSeek 示例 - 使用环境变量配置 API Key
+
+使用方法：
+1. 复制此文件为 deepseek_example.py
+2. 设置环境变量 DEEPSEEK_API_KEY
+3. 运行脚本
+
+或者直接在代码中设置 API Key（不推荐用于生产环境）
+"""
+
+import os
+from simple_agent import Agent, DeepSeekProvider
+
+# 从环境变量读取 API Key
+api_key = os.getenv("DEEPSEEK_API_KEY")
+
+if not api_key:
+    print("❌ 错误：请设置 DEEPSEEK_API_KEY 环境变量")
+    print("")
+    print("设置方法：")
+    print("  # 临时设置（当前终端）")
+    print("  export DEEPSEEK_API_KEY='your-api-key'")
+    print("")
+    print("  # 永久设置（添加到 ~/.bashrc）")
+    print("  echo 'export DEEPSEEK_API_KEY=\"your-api-key\"' >> ~/.bashrc")
+    print("  source ~/.bashrc")
+    print("")
+    print("  # 或者在代码中直接设置（不推荐）")
+    print("  api_key = 'your-api-key'")
+    exit(1)
+
+# 创建 DeepSeek 提供者
+llm = DeepSeekProvider(
+    model="deepseek-chat",
+    api_key=api_key
+)
+
+# 创建 Agent
+agent = Agent(
+    llm=llm,
+    verbose=True
+)
+
+# 测试对话
+print("🤖 DeepSeek Agent 示例")
+print("-" * 40)
+
+# 简单对话
+response = agent.chat("你好，请用一句话介绍一下自己")
+print(f"\nAI: {response}")
+
+# 带工具调用的例子
+response = agent.chat("请帮我计算 (15 * 23) + 456")
+print(f"\nAI: {response}")
